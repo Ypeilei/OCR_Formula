@@ -1,0 +1,46 @@
+{
+  "student_from_scratch": true,
+  "epochs": 60,
+  "seed": 42,
+  "temperature": 2.0,
+  "kd_weight": 0.5,
+  "learning_rate": 0.0001,
+  "min_lr": 1e-06,
+  "warmup_ratio": 0.05,
+  "weight_decay": 0.05,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "batch_size": 128,
+  "eval_batch_size": 32,
+  "image_size": [
+    192,
+    672
+  ],
+  "generation_max_new_tokens": 256,
+  "generation_num_beams": 1,
+  "student_precision": "fp32",
+  "teacher_precision": "fp32",
+  "gradient_clip": 1.0,
+  "tf32": false,
+  "student_config": {
+    "encoder": {
+      "model_type": "my_hgnetv2",
+      "hidden_size": 2048,
+      "stem_channels": [
+        3,
+        32,
+        48
+      ]
+    },
+    "decoder": {
+      "model_type": "mbart",
+      "vocab_size": 160,
+      "d_model": 384,
+      "decoder_layers": 2,
+      "decoder_attention_heads": 16,
+      "decoder_ffn_dim": 1536
+    }
+  }
+}
